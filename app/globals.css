@@ -1,0 +1,368 @@
+:root {
+  color-scheme: light dark;
+
+  --paper: #fafaf9;
+  --ink: #1c1c1a;
+  --muted: #52524e;
+  --well: #eeeeec;
+  --edge: rgb(28 28 26 / 0.1);
+
+  --font: var(--font-instrument), system-ui, sans-serif;
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141413;
+    --ink: #eeeeeb;
+    --muted: #adada7;
+    --well: #242422;
+    --edge: rgb(238 238 235 / 0.12);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page {
+  max-width: 105rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Type: a large name, a smaller intro line, and 14px labels for everything else. */
+.intro {
+  padding-block: 4rem 3rem;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.02em;
+}
+
+.intro h1 {
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 2.5rem;
+  letter-spacing: calc(-0.03em + 0.5px);
+}
+
+.intro p {
+  color: var(--muted);
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+@media (min-width: 1000px) {
+  .intro {
+    padding-block: 7rem 5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    letter-spacing: -0.03em;
+  }
+
+  .intro h1 {
+    font-size: 3rem;
+    line-height: 3.5rem;
+    letter-spacing: calc(-0.04em + 0.5px);
+  }
+}
+
+/* Tall enough that the filter bar stays put when a role has only a few cards. */
+main {
+  min-height: calc(100svh - 10rem);
+}
+
+.filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+/* Screenshots blur out under the bar, with a soft edge in place of a line. */
+.filter-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1rem;
+  z-index: -1;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+  pointer-events: none;
+}
+
+.filter {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.75rem var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter::-webkit-scrollbar {
+  display: none;
+}
+
+/* The row scrolls sideways on small screens, so fade the end to show there is more. */
+@media (max-width: 779px) {
+  .filter {
+    padding-right: 3rem;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  }
+}
+
+.filter button {
+  position: relative;
+  flex: none;
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 1.125rem;
+  background: none;
+  color: var(--muted);
+  font: 500 0.875rem/1.25rem var(--font);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 140ms var(--ease-out),
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+/* A 44px tall target around the 36px button. */
+.filter button::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem 0;
+}
+
+.filter button:active {
+  transform: scale(0.97);
+}
+
+.filter button:focus-visible {
+  outline-offset: -2px;
+}
+
+.filter button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.filter button[aria-pressed="true"]:focus-visible {
+  outline-color: var(--paper);
+  outline-offset: -5px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem clamp(1.25rem, 2vw, 2rem);
+  padding: 1.5rem 0 0;
+  list-style: none;
+}
+
+@media (min-width: 620px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 3rem;
+  }
+}
+
+.card {
+  display: block;
+  scroll-margin-top: 5.5rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:focus-visible {
+  outline: none;
+}
+
+.card:focus-visible .shot {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--well);
+  transition: transform 140ms var(--ease-out);
+}
+
+.card:active .shot {
+  transform: scale(0.985);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 280ms var(--ease-out);
+}
+
+/* Keeps pale screenshots from dissolving into the page. */
+.shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--edge);
+  border-radius: inherit;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.role {
+  flex: none;
+  color: var(--muted);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(5rem, 10vw, 9rem);
+  padding-block: 2rem;
+  border-top: 1px solid var(--edge);
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.footer a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+}
+
+.footer-owner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+@media (min-width: 1000px) {
+  .footer-owner {
+    margin-left: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .filter button:hover:not([aria-pressed="true"]) {
+    background: var(--well);
+    color: var(--ink);
+  }
+
+  .card:hover img {
+    transform: scale(1.02);
+  }
+}
+
+/* Colour changes stay; movement goes. */
+@media (prefers-reduced-motion: reduce) {
+  .filter button,
+  .filter button:active,
+  .card .shot,
+  .card:active .shot,
+  .card img,
+  .card:hover img {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .filter-bar::before {
+    inset: 0;
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted: var(--ink);
+    --edge: var(--ink);
+  }
+}
+
+/* High contrast themes replace our colours, so mark the selected role with theirs. */
+@media (forced-colors: active) {
+  .filter button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .filter button[aria-pressed="true"]:focus-visible {
+    outline-color: HighlightText;
+  }
+}
