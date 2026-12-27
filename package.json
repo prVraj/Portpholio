@@ -4,25 +4,28 @@
   "private": true,
   "packageManager": "pnpm@10.34.9",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "pnpm check && pnpm shots && next dev",
+    "build": "pnpm check && pnpm shots && next build",
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "shots": "node scripts/shots.mjs",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "dither": "node scripts/dither.mjs"
   },
   "dependencies": {
-    "next": "^16.5.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^22.20.8",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "agentation": "^3.1.2",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.3",
-    "typescript": "^6.0.3"
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "agentation": "3.1.2",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "sharp": "0.35.6",
+    "typescript": "6.0.3"
   }
 }

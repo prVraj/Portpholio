@@ -7,3 +7,6 @@ next-env.d.ts
 .vercel
 .DS_Store
 .hallmark/
+
+# Smaller screenshots, made by scripts/shots.mjs.
+/public/portfolios/

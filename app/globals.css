@@ -33,8 +33,30 @@
   --dither: url("./dither-light.png");
 
   --font: var(--font-instrument), system-ui, sans-serif;
+
+  /* Type: a large name, a smaller intro line, and 14px labels for everything else. */
+  --heading-size: 2rem;
+  --heading-line: 2.5rem;
+  --heading-spacing: calc(-0.03em + 0.5px);
+  --copy-size: 1.25rem;
+  --copy-line: 1.75rem;
+  --copy-spacing: -0.02em;
+  --label-size: 0.875rem;
+  --label-line: 1.25rem;
+
   --gutter: clamp(1rem, 3.2vw, 3rem);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --heading-size: 3rem;
+    --heading-line: 3.5rem;
+    --heading-spacing: calc(-0.04em + 0.5px);
+    --copy-size: 1.5rem;
+    --copy-line: 2rem;
+    --copy-spacing: -0.03em;
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -123,20 +145,19 @@ a {
   padding-inline: var(--gutter);
 }
 
-/* Type: a large name, a smaller intro line, and 14px labels for everything else. */
 .intro {
   padding-block: 4rem 3rem;
-  font-size: 1.25rem;
-  line-height: 1.75rem;
-  letter-spacing: -0.02em;
+  font-size: var(--copy-size);
+  line-height: var(--copy-line);
+  letter-spacing: var(--copy-spacing);
 }
 
 .intro h1 {
   font: inherit;
-  font-size: 2rem;
+  font-size: var(--heading-size);
   font-weight: 500;
-  line-height: 2.5rem;
-  letter-spacing: calc(-0.03em + 0.5px);
+  line-height: var(--heading-line);
+  letter-spacing: var(--heading-spacing);
 }
 
 .intro p {
@@ -145,18 +166,15 @@ a {
   text-wrap: balance;
 }
 
+/* Only the 404 page has a link here. */
+.intro a {
+  color: var(--ink);
+  text-underline-offset: 0.2em;
+}
+
 @media (min-width: 1000px) {
   .intro {
     padding-block: 7rem 5rem;
-    font-size: 1.5rem;
-    line-height: 2rem;
-    letter-spacing: -0.03em;
-  }
-
-  .intro h1 {
-    font-size: 3rem;
-    line-height: 3.5rem;
-    letter-spacing: calc(-0.04em + 0.5px);
   }
 }
 
@@ -216,7 +234,7 @@ main {
   border-radius: 1.125rem;
   background: none;
   color: var(--muted);
-  font: 500 0.875rem/1.25rem var(--font);
+  font: 500 var(--label-size)/var(--label-line) var(--font);
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -320,8 +338,8 @@ main {
   justify-content: space-between;
   gap: 1rem;
   padding-inline: 4px;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--label-size);
+  line-height: var(--label-line);
 }
 
 .name {
@@ -343,8 +361,8 @@ main {
   padding-block: 2rem;
   border-top: 1px solid var(--edge);
   color: var(--muted);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: var(--label-size);
+  line-height: var(--label-line);
 }
 
 .footer a {

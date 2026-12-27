@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
-import { site } from "@/data/site";
+import { seo } from "@/lib/seo";
 import "./globals.css";
 
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
@@ -10,8 +10,9 @@ const Agentation =
   process.env.NODE_ENV === "development" ? (await import("agentation")).Agentation : null;
 
 export const metadata: Metadata = {
-  title: site.name,
-  description: site.intro,
+  metadataBase: new URL(seo.url),
+  title: seo.title,
+  description: seo.description,
 };
 
 export const viewport: Viewport = {

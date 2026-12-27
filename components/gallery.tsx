@@ -79,7 +79,7 @@ export function Gallery() {
             <a className="card" href={portfolio.url} target="_blank" rel="noopener">
               <span className="shot">
                 <Image
-                  src={`/portfolios/${portfolio.slug}.webp`}
+                  src={`/portfolios/${portfolio.slug}`}
                   alt=""
                   width={1600}
                   height={1200}
