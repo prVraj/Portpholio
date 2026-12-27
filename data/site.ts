@@ -13,7 +13,7 @@ type Site = {
 };
 
 export const site: Site = {
-  name: "Portpholio",
+  name: "Tastyfolio",
   intro: "Portfolios worth a second look, picked by hand.",
   owner: null,
   links: [],

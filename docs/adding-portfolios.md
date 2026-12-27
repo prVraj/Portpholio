@@ -10,7 +10,7 @@
    ```
 
    `slug` must match the screenshot's file name without `.webp`.
-3. Run `npm run dev` and open http://localhost:3000. Check that the screenshot shows and the card opens the right site. The other checks don't catch a wrong file name or a `url` without `https://`. Then [publish it](going-live.md#publish-a-change).
+3. Run `pnpm dev` and open http://localhost:3000. Check that the screenshot shows and the card opens the right site. The other checks don't catch a wrong file name or a `url` without `https://`. Then [publish it](going-live.md#publish-a-change).
 
 ## Roles
 

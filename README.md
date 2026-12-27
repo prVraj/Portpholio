@@ -1,4 +1,4 @@
-# Portpholio
+# Tastyfolio
 
 A free, public gallery of portfolios worth a second look, picked by hand. Each card is a screenshot with a name and a role, and opens the portfolio in a new tab.
 
@@ -6,11 +6,11 @@ Built with Next.js. There is no database, sign-in or admin page: the whole colle
 
 ## Run it on your computer
 
-You need [Node.js](https://nodejs.org) 22 or newer.
+You need [Node.js](https://nodejs.org) 22 or newer and [pnpm](https://pnpm.io/installation).
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Then open http://localhost:3000.
@@ -20,7 +20,7 @@ Then open http://localhost:3000.
 | To change | Open |
 | --- | --- |
 | The portfolios and the list of roles | `data/portfolios.ts` |
-| The intro line, your name, footer links and removal contact | `data/site.ts` |
+| The site name, intro line, your name, footer links and removal contact | `data/site.ts` |
 | Screenshots | `public/portfolios/` |
 | Colours, type and spacing | `app/globals.css` |
 | The filter and cards | `components/gallery.tsx` |
@@ -33,7 +33,7 @@ Then open http://localhost:3000.
 ## Check before you push
 
 ```bash
-npm run lint
-npm run typecheck
-npm run build
+pnpm lint
+pnpm typecheck
+pnpm build
 ```

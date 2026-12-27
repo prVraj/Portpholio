@@ -5,7 +5,7 @@ The site is hosted on Vercel, which rebuilds it every time `main` changes on Git
 ## First time
 
 1. Open the repository on GitHub and check that `main` shows the `app`, `data` and `public` folders.
-2. In Vercel, choose **Add New > Project** and import `prVraj/Portpholio`. If it isn't listed, give Vercel access to the repository through the GitHub permissions link on that screen.
+2. In Vercel, choose **Add New > Project** and import this repository. If it isn't listed, give Vercel access to it through the GitHub permissions link on that screen.
 3. Check that the preset (**Application Preset** or **Framework Preset**) says **Next.js**. Leave the root directory as `./`. No environment variables are needed.
 4. Press **Deploy**. Vercel gives you a public `.vercel.app` address when it finishes.
 
