@@ -1,12 +1,36 @@
 :root {
   color-scheme: light dark;
 
+  /* The blue scale, light to dark. */
+  --blue-50: #ecf0ff;
+  --blue-100: #dee7fe;
+  --blue-150: #d3defe;
+  --blue-200: #c6d4ff;
+  --blue-250: #b3c8ff;
+  --blue-300: #9dbafd;
+  --blue-350: #88aeff;
+  --blue-400: #6ea0ff;
+  --blue-450: #5093fe;
+  --blue-500: #2886ff;
+  --blue-550: #1f79ec;
+  --blue-600: #146ed9;
+  --blue-650: #0062c5;
+  --blue-700: #0056b0;
+  --blue-750: #004c9b;
+  --blue-800: #004185;
+  --blue-850: #003672;
+  --blue-900: #012d60;
+  --blue-950: #00234d;
+
   --paper: #fafaf9;
   --ink: #1c1c1a;
   --muted: #52524e;
   --well: #eeeeec;
   --card: #ffffff;
   --edge: rgb(28 28 26 / 0.1);
+  --focus: var(--blue-600);
+  --selection: var(--blue-200);
+  --dither: url("./dither-light.png");
 
   --font: var(--font-instrument), system-ui, sans-serif;
   --gutter: clamp(1rem, 3.2vw, 3rem);
@@ -21,6 +45,9 @@
     --well: #242422;
     --card: #20201e;
     --edge: rgb(238 238 235 / 0.12);
+    --focus: var(--blue-400);
+    --selection: var(--blue-800);
+    --dither: url("./dither-dark.png");
   }
 }
 
@@ -47,13 +74,38 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Dithered squares that fade out at the heading. The two gradients cut the 1px gaps. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 6rem;
+  background:
+    linear-gradient(to top, var(--paper) 1px, transparent 1px) 0 0 / 6px 6px,
+    linear-gradient(to left, var(--paper) 1px, transparent 1px) 0 0 / 6px 6px,
+    var(--dither) 0 100% / 1920px 144px repeat-x;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+@media (min-width: 1000px) {
+  body::before {
+    height: 9rem;
+  }
+}
+
 a {
   color: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+::selection {
+  background: var(--selection);
 }
 
 .visually-hidden {
@@ -223,10 +275,10 @@ main {
 .card {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 2px;
+  gap: 8px;
+  padding: 8px 8px 16px;
   scroll-margin-top: 5.5rem;
-  border-radius: 0.875rem;
+  border-radius: 1.25rem;
   background: var(--card);
   box-shadow: 0 0 0 1px var(--edge);
   text-decoration: none;
@@ -238,7 +290,7 @@ main {
   transform: scale(0.985);
 }
 
-/* 2px less than the card's corner, so the two curves run parallel. */
+/* 8px less than the card's corner, so the two curves run parallel. */
 .shot {
   position: relative;
   display: block;
@@ -267,7 +319,7 @@ main {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding: 6px;
+  padding-inline: 4px;
   font-size: 0.875rem;
   line-height: 1.25rem;
 }
@@ -350,6 +402,12 @@ main {
   :root {
     --muted: var(--ink);
     --edge: var(--ink);
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  body::before {
+    display: none;
   }
 }
 

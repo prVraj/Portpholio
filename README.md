@@ -23,6 +23,7 @@ Then open http://localhost:3000.
 | The site name, intro line, your name, footer links and removal contact | `data/site.ts` |
 | Screenshots | `public/portfolios/` |
 | Colours, type and spacing | `app/globals.css` |
+| The dithered squares at the top | `scripts/dither.mjs`, then run `pnpm dither` |
 | The filter and cards | `components/gallery.tsx` |
 
 ## Guides
